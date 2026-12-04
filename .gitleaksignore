@@ -4,3 +4,6 @@ db1cbc6dd75e7aeeded153d04c340c5df0d32ccc:docs/repair/TEST-RESULTS.json:generic-a
 # Reviewed 2026-11-19 after history changes: SHA-256 release-file digests, not credentials.
 db1cbc6dd75e7aeeded153d04c340c5df0d32ccc:docs/repair/TEST-RESULTS.json:generic-api-key:253
 db1cbc6dd75e7aeeded153d04c340c5df0d32ccc:docs/repair/TEST-RESULTS.json:generic-api-key:271
+# Release tags v2.9.0 and v2.10.0 still point at the pre-rewrite history.
+eaca1bcac7798e3db9345ffcba83616a21d71443:docs/repair/TEST-RESULTS.json:generic-api-key:253
+eaca1bcac7798e3db9345ffcba83616a21d71443:docs/repair/TEST-RESULTS.json:generic-api-key:271
