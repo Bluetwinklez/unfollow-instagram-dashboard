@@ -41,3 +41,7 @@ The current GitHub integration rejected repository metadata edits with HTTP 403.
 ## 19 November 2026 — History-rewrite Gitleaks findings
 
 The current `--log-opts="--all"` scan raised two `generic-api-key` matches from commit `db1cbc6` in `docs/repair/TEST-RESULTS.json` (lines 253 and 271). The matching fields are the manifest's SHA-256 integrity digests for named tracked files, **not API tokens**. The earlier `.gitleaksignore` referred to different historical commit fingerprints, so it did not cover these exact matches. Added only the two reviewed fingerprint entries; the scanner, all-history coverage and all other secret rules remain enabled. Never blanket-ignore the file or the rule.
+
+### 2026-12-06: the same historical manifest on an additional branch
+
+The all-ref Gitleaks 8.30.1 run failed with exactly two findings at lines 253 and 271 of `docs/repair/TEST-RESULTS.json` in commit `eaca1bca`. Its manifest blob is byte-for-byte identical to the one already reviewed in `db1cbc6`. We independently recomputed SHA-256 over the same commit's `instagram-oauth.test.cjs` and `scripts/cws-auth-helper.mjs` blobs and matched both manifest entries. These two findings are file digests; no credential value is ignored. Only the two additional exact commit/file/rule/line fingerprints are covered, and existing duplicates were removed. The workflow and all-ref coverage are unchanged.
