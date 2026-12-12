@@ -17,7 +17,15 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),os=
  await page.keyboard.press('/');await page.locator('#search').fill('ALP');await page.waitForTimeout(250);assert.equal(await page.locator('[data-select]').count(),1);assert.equal(await page.locator('mark').count(),2);
  await page.keyboard.press('ArrowDown');assert.equal(await page.evaluate(()=>document.activeElement.dataset.select),'1');await page.keyboard.press('Space');assert.equal(await page.locator('[data-select="1"]').isChecked(),true);
  await page.locator('[data-action="search-clear"]').click();await page.locator('#title').click();await page.keyboard.press('x');assert.equal(await page.locator('[data-select]:checked').count(),0);await page.keyboard.press('s');assert.equal(await page.locator('[data-select]:checked').count(),3);
- await page.keyboard.press('p');await page.locator('#dialog-confirm').click();assert.equal(await page.locator('[data-select]:disabled').count(),3);await page.locator('#undo').click();await page.waitForFunction(()=>document.querySelectorAll('[data-select]:disabled').length===0);assert.equal(await page.locator('[data-select]:disabled').count(),0);
+ await page.keyboard.press('p');
+ await page.locator('#dialog-confirm').click();
+ // Saving protection and re-rendering the table finish after the click.
+ const disabledRows = page.locator('[data-select]:disabled');
+ await disabledRows.nth(2).waitFor({state:'attached'});
+ assert.equal(await disabledRows.count(),3);
+ await page.locator('#undo').click();
+ await page.locator('[data-select]:enabled').nth(2).waitFor({state:'attached'});
+ assert.equal(await disabledRows.count(),0);
  await page.locator('[data-action="filter"]').click();assert.equal(await page.locator('.rule-row').count(),2);await page.locator('#dialog-confirm').click();assert.equal(await page.locator('[data-select]').count(),2);
  await page.locator('[data-action="filter"]').click();await page.locator('#rule-clear').check();await page.locator('#dialog-confirm').click();
  await page.locator('[data-action="nav"][data-id="workflows"]').click();const count=await page.locator('[data-action="remove-edge"]').count();await page.locator('[data-action="remove-edge"]').first().click();
